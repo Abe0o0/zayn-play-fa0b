@@ -1,0 +1,2 @@
+Farm animal models: "Farm Animal Pack" by Quaternius (quaternius.com), CC0 1.0 public domain, via poly.pizza.
+three.js r187: MIT license (vendor/three/LICENSE).
