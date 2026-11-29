@@ -101,13 +101,47 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
 .iconbtn:active{transform:scale(.9) translateY(1px);box-shadow:var(--shadow-sm)}
 .iconbtn.small{width:46px;height:46px;font-size:20px;border-radius:16px}
 .gear{opacity:.5}
-.moderow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:6px 0 2px;z-index:2;}
-.mode{border:none;border-radius:var(--r-tile);padding:22px 14px;cursor:pointer;color:#fff;display:flex;
-  flex-direction:column;align-items:center;gap:7px;box-shadow:var(--shadow-sm),var(--lip);font-family:var(--font-d);
-  font-weight:600;font-size:clamp(15px,2.4vw,20px);text-shadow:0 1px 1px rgba(0,0,0,.12);
-  transition:transform .18s var(--spring),box-shadow .15s ease;}
+/* ---- home v3: hero (Play with Chick) + grouped mode shelf + theme strip ---- */
+.homemain{display:grid;grid-template-columns:minmax(230px,26%) 1fr;gap:16px;z-index:2;min-height:0;flex:none}
+.homemain.nohero{grid-template-columns:1fr}
+.hero{position:relative;border:none;cursor:pointer;border-radius:34px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 90% at 30% 10%,#FFE07A 0%,#FFB938 45%,#FF8A3D 100%);
+  box-shadow:var(--shadow),var(--lip);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:18px 14px;font-family:var(--font-d);transition:transform .2s var(--spring)}
+.hero[hidden]{display:none}
+.hero:active{transform:scale(.95)}
+.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,rgba(255,255,255,.0),rgba(255,255,255,.22),rgba(255,255,255,0) 30%);
+  animation:herospin 9s linear infinite;pointer-events:none}
+@keyframes herospin{to{transform:rotate(360deg)}}
+.heroimg{position:relative;width:min(78%,210px);height:auto;filter:drop-shadow(0 10px 14px rgba(140,70,0,.28));
+  animation:herobob 2.6s ease-in-out infinite}
+@keyframes herobob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.herot{position:relative;font-weight:700;font-size:clamp(22px,2.6vw,30px);text-shadow:0 2px 3px rgba(150,70,0,.35);line-height:1.05;text-align:center}
+.herogo{position:relative;width:64px;height:64px;border-radius:50%;background:#fff;color:#FF7A1A;font-size:28px;
+  display:grid;place-items:center;box-shadow:0 8px 18px rgba(150,70,0,.3);padding-left:5px;animation:gopulse 1.8s ease-in-out infinite}
+@keyframes gopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.shelf{display:flex;flex-direction:column;gap:10px;min-width:0}
+.grp{display:flex;align-items:stretch;gap:10px;min-width:0}
+.gico{flex:none;width:46px;height:46px;align-self:center;display:grid;place-items:center;font-size:24px;border-radius:18px;background:rgba(255,255,255,.6);
+  box-shadow:var(--lip)}
+.moderow{flex:1;display:flex;gap:10px;margin:0;padding:3px 2px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;z-index:2;min-width:0}
+.moderow::-webkit-scrollbar{display:none}
+.mode{flex:0 0 auto;width:clamp(108px,11.6vw,140px);border:none;border-radius:var(--r-tile);padding:12px 8px;cursor:pointer;color:#fff;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:var(--shadow-sm),var(--lip);font-family:var(--font-d);
+  font-weight:600;font-size:clamp(14px,1.6vw,18px);line-height:1.1;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.12);
+  transition:transform .18s var(--spring),box-shadow .15s ease;animation:popin .5s var(--spring) both}
 .mode:active{transform:scale(.92) translateY(2px);box-shadow:var(--shadow-sm)}
-.mode .ico{font-size:clamp(38px,7.4vw,58px);line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
+.mode .ico{font-size:clamp(34px,4.4vw,48px);line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
+@media (orientation:portrait){
+  .homemain{grid-template-columns:1fr}
+  .hero{flex-direction:row;justify-content:flex-start;gap:18px;padding:14px 22px;min-height:150px}
+  .heroimg{width:120px}
+  .herot{flex:1;text-align:left;font-size:clamp(26px,4.4vw,38px)}
+  .mode{width:clamp(108px,17vw,150px);padding:16px 8px}
+  .mode .ico{font-size:clamp(38px,6vw,54px)}
+  .shelf{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){.hero::before,.heroimg,.herogo{animation:none}}
 .mode.tap{background:linear-gradient(160deg,#3FD0DF,#1FA7B6)}
 .mode.find{background:linear-gradient(160deg,#FF9472,#FF6A43)}
 .mode.draw{background:linear-gradient(160deg,#FFD15C,#FCAF2A)}
@@ -188,8 +222,18 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
 .traceseg button.on{background:var(--green);color:#fff;box-shadow:var(--lip)}
 .themelabel{font-family:var(--font-d);font-weight:600;font-size:15px;letter-spacing:.02em;
   color:var(--muted);margin:10px 2px 2px;z-index:2;}
-.themegrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start;
-  overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;z-index:2;padding-bottom:6px;}
+.themegrid{flex:1;min-height:118px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--trows,1),minmax(104px,150px));
+  grid-auto-columns:clamp(128px,14vw,168px);gap:12px;align-content:start;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;z-index:2;padding:3px 2px 8px;}
+@media (orientation:portrait){.themegrid{--trows:2}}
+@media (orientation:landscape) and (min-height:900px){.themegrid{--trows:2}}
+.theme .ph{width:clamp(48px,6vw,64px);height:clamp(48px,6vw,64px);border-radius:50%;object-fit:cover;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.grownTiles{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 8px;z-index:2}
+.grownTiles:empty{display:none}
+.gtile{border:none;border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm),var(--lip);padding:12px 16px;
+  font-family:var(--font-d);font-weight:600;font-size:16px;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.gtile .gi{font-size:24px}
+.kidhome{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));z-index:20}
 .theme{position:relative;border:none;border-radius:var(--r-tile);background:var(--surface);box-shadow:var(--shadow-sm),var(--lip);
   cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
   padding:15px 8px;transition:transform .18s var(--spring),box-shadow .15s ease;outline:0 solid var(--green);outline-offset:-3px;}
@@ -235,7 +279,7 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
 .card.pop{animation:pop .55s var(--spring)}
 .card.right{animation:right .6s ease}
 .card.wrong{animation:wrong .5s ease}
-.card.dim{opacity:.32;transform:scale(.92);pointer-events:none}
+.card.dim{opacity:.32;transform:scale(.92);pointer-events:none;animation:none;transition:opacity .3s ease,transform .3s ease}
 .card.sel{outline:6px solid var(--green);outline-offset:-6px;transform:scale(1.04)}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
 @keyframes right{0%{transform:scale(1)}30%{transform:scale(1.18) rotate(3deg)}60%{transform:scale(1.1) rotate(-3deg)}100%{transform:scale(1.1)}}
@@ -328,6 +372,24 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
   box-shadow:var(--lip);transition:transform .16s var(--spring)}
 .dbtn:active{transform:scale(.93)}
 .dbtn.ghost{background:var(--surface);color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.dbtn.on{background:var(--green);color:#fff;box-shadow:none}
+/* v3 dashboard: words he says + play time */
+.saybig{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}
+.saybig b{font-family:var(--font-d);font-size:44px;color:var(--green-deep);line-height:1}
+.saybig span{color:var(--muted);font-size:15px}
+.saynote{color:var(--muted);font-size:13px;line-height:1.45;margin:4px 0 10px}
+.saygrp{font-family:var(--font-d);font-weight:600;font-size:13px;color:var(--muted);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.saychip{border:none;border-radius:var(--r-pill);padding:8px 13px;font-family:var(--font-d);font-weight:600;font-size:15px;cursor:pointer;
+  background:#F3EEE6;color:#6f665a;transition:transform .15s var(--spring)}
+.saychip:active{transform:scale(.9)}
+.saychip.on{background:var(--green);color:#fff;box-shadow:0 3px 8px rgba(46,158,107,.3)}
+.saywrap{max-height:340px;overflow-y:auto;touch-action:pan-y;padding-right:4px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin:8px 0 4px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.bar i{display:block;width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#5DBE6E,#2E9E6B);min-height:3px}
+.bar.today i{background:linear-gradient(180deg,#FFC23B,#F49A1A)}
+.bar em{font-style:normal;font-size:12px;color:var(--muted);font-family:var(--font-d)}
+.bar b{font-size:12px;color:var(--ink);font-family:var(--font-d);font-weight:600}
 
 /* ---------- abc wall ---------- */
 #wall{gap:12px;overflow:hidden;touch-action:pan-y}
@@ -346,7 +408,7 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
 .walltile.wpop{animation:pop .5s var(--spring)}
 
 .rbtn{transition:transform .16s var(--spring)}
-@media(min-width:1100px){ .moderow{max-width:760px;margin:6px auto 2px} .themegrid{grid-template-columns:repeat(5,1fr)} }
+/* v3: the old wide-screen centering for .moderow/.themegrid is gone (home is a shelf + strip now) */
 @media(max-height:560px){ .card{max-height:46vh} }
 /* gentle night mode: darken the sky + lift on-background text; cards stay lit (charming) */
 @media (prefers-color-scheme: dark){
@@ -394,9 +456,9 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
 <section class="screen on" id="splash">
   <img class="logo" src="assets/mascot.png" alt="Zayn's chick" />
   <h1>Zayn's Play &amp; Learn</h1>
-  <p>Tap pictures, hear the words, draw with your pencil.</p>
+  <p>Sing, play and learn with Chick.</p>
   <button class="bigtap" id="startBtn">Let's Play! 🎈</button>
-  <div class="gearhint">Grown-ups: tap the ⚙️ on the next screen to record your voice</div>
+  <div class="gearhint">Grown-ups: hold the ⚙️ on the next screen for family photos, your voice and progress</div>
 </section>
 
 <!-- ===================== HOME ===================== -->
@@ -406,15 +468,30 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
     <button class="stickerchip" id="stickerBtn" aria-label="My stickers">⭐ <span id="stickerCount">0</span></button>
     <button class="iconbtn small gear" id="gearBtn" title="Grown-up settings (hold)" aria-label="Grown-up settings">⚙️</button>
   </div>
-  <div class="moderow">
-    <button class="mode tap"   data-mode="tap"><span class="ico">👆</span>Tap &amp; Hear</button>
-    <button class="mode pop"   data-mode="pop"><span class="ico">🫧</span>Bubble Pop</button>
-    <button class="mode find"  data-mode="find"><span class="ico">🔎</span>Find It!</button>
-    <button class="mode match" data-mode="match"><span class="ico">🧩</span>Match It</button>
-    <button class="mode music" data-mode="music"><span class="ico">🎹</span>Music Keys</button>
-    <button class="mode draw"  data-mode="draw"><span class="ico">✏️</span>Magic Pencil</button>
-    <button class="mode trace" data-mode="trace"><span class="ico">✍️</span>Trace It</button>
-    <button class="mode wall"  data-mode="wall"><span class="ico">📖</span>ABC Wall</button>
+  <div class="homemain nohero" id="homeMain">
+    <button class="hero" id="heroBtn" hidden aria-label="Play with Chick">
+      <img class="heroimg" src="assets/mascot.png" alt="" />
+      <span class="herot">Play with Chick</span>
+      <span class="herogo">▶</span>
+    </button>
+    <div class="shelf" id="shelf">
+      <div class="grp" data-group="play"><span class="gico" title="Play">🧸</span><div class="moderow">
+        <button class="mode tap"   data-mode="tap"><span class="ico">👆</span>Tap &amp; Hear</button>
+        <button class="mode pop"   data-mode="pop"><span class="ico">🫧</span>Bubble Pop</button>
+      </div></div>
+      <div class="grp" data-group="sing"><span class="gico" title="Sing &amp; move">🎵</span><div class="moderow">
+        <button class="mode music" data-mode="music"><span class="ico">🎹</span>Music Keys</button>
+      </div></div>
+      <div class="grp" data-group="think"><span class="gico" title="Think">🧩</span><div class="moderow">
+        <button class="mode find"  data-mode="find"><span class="ico">🔎</span>Find It!</button>
+        <button class="mode match" data-mode="match"><span class="ico">🃏</span>Match It</button>
+      </div></div>
+      <div class="grp" data-group="make"><span class="gico" title="Make">🖍️</span><div class="moderow">
+        <button class="mode draw"  data-mode="draw"><span class="ico">✏️</span>Magic Pencil</button>
+        <button class="mode trace" data-mode="trace"><span class="ico">✍️</span>Trace It</button>
+        <button class="mode wall"  data-mode="wall"><span class="ico">📖</span>ABC Wall</button>
+      </div></div>
+    </div>
   </div>
   <div class="themelabel">Pick what to learn</div>
   <div class="themegrid" id="themeGrid"></div>
@@ -508,6 +585,7 @@ h1,h2,.d{font-family:var(--font-d);font-weight:700;letter-spacing:0;line-height:
     Record each word in <b>your own voice</b> so Zayn hears <b>you</b> say it.
     Tap <b>Record</b>, say the word once, tap <b>Stop</b>. Use <b>Record all</b> to go through them quickly.
   </div>
+  <div class="grownTiles" id="grownTiles"></div>
   <div class="recbanner" id="recBanner"></div>
   <div class="recbar">
     <button class="rbtn" id="guidedBtn">▶︎ Record all (guided)</button>
@@ -561,6 +639,12 @@ function zFlush(){ if(ZM && zmodel) ZM.saveNow(zmodel); }
 window.addEventListener('pagehide', zFlush);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') zFlush(); });
 function adaptOn(){ return !!(ZM && zmodel && !zmodel.simple); }   // master switch for all adaptivity
+/* v3 event bus + extension hooks (see docs/superpowers/specs/2026-11-29-zayn-v3-big-kid.md) */
+const BUS = {};
+function zOn(evt, fn){ (BUS[evt] = BUS[evt] || []).push(fn); }
+function zOff(evt, fn){ if(BUS[evt]) BUS[evt] = BUS[evt].filter(f=>f!==fn); }
+function zEmit(evt, data){ let claimed=false; (BUS[evt]||[]).slice().forEach(f=>{ try{ if(f(data)===true) claimed=true; }catch(e){ console.warn('ZApp '+evt, e); } }); return claimed; }
+const FACE_HOOKS = [];
 /* =====================================================================
    DATA — themes. Emoji is the artwork. `ar` = Arabic name (Roots/Faith).
    `sw` = a color swatch instead of emoji. Each item gets a stable `key`.
@@ -590,8 +674,8 @@ const THEMES = [
   ]},
   { id:'body', name:'Me & My Family', icon:'👋', items:[
     {e:'👋',w:'Hand',ar:'يَد'},{e:'👁️',w:'Eye',ar:'عَيْن'},{e:'👃',w:'Nose'},{e:'👂',w:'Ear'},
-    {e:'🦶',w:'Foot'},{e:'👄',w:'Mouth'},{e:'👶',w:'Baby'},{e:'👩',w:'Mama',ar:'ماما'},
-    {e:'👨',w:'Baba',ar:'بابا'},{e:'🦷',w:'Tooth'},{e:'💇',w:'Hair'},{e:'❤️',w:'Heart'},
+    {e:'🦶',w:'Foot'},{e:'👄',w:'Mouth'},{e:'👶',w:'Baby'},{e:'👩',w:'Mama',ar:'ماما',proper:true},
+    {e:'👨',w:'Baba',ar:'بابا',proper:true},{e:'🦷',w:'Tooth'},{e:'💇',w:'Hair'},{e:'❤️',w:'Heart'},
   ]},
   { id:'actions', name:'Things I Do', icon:'👏', items:[
     {e:'👏',w:'Clap'},{e:'👋',w:'Wave'},{e:'🤗',w:'Hug'},{e:'😘',w:'Kiss'},
@@ -680,6 +764,7 @@ const PHRASES = [
   {key:'hi', w:'Hi Zayn!'}, {key:'tap', w:'Tap a picture'},
   {key:'great', w:'Great job, Zayn!'}, {key:'yes', w:'Yes! You did it!'},
   {key:'tryagain', w:'Try again'}, {key:'whereis', w:"Where's the"},
+  {key:'whereisp', w:"Where's"},   // v3: for names — "Where's Mama?", not "Where's the Mama?"
 ];
 // assign stable keys, build a flat lookup
 const ITEM_BY_KEY = {};
@@ -696,7 +781,8 @@ THEMES.forEach(t=>t.items.forEach(it=>{
      3) device speech (only if nothing recorded — keeps it usable Day 1)
    ===================================================================== */
 const SECURE = (window.isSecureContext===true);        // mic needs this
-const SAVE_ENDPOINT = '/save';                          // present when run via voice_server.py
+// only the Mac's local voice_server bakes clips to files; on the hosted app a recording must never leave the iPad
+const SAVE_ENDPOINT = (location.hostname==='127.0.0.1' || location.hostname==='localhost') ? '/save' : null;
 let bakedKeys = new Set();                              // from manifest.json
 const clipURLs = {};                                    // key -> objectURL (recorded, this device)
 
@@ -719,6 +805,9 @@ async function dbPut(key,blob){ const d=await db(); if(!d) return; try{
 async function dbGet(key){ const d=await db(); if(!d) return null; try{
   return await new Promise((ok)=>{ const tx=d.transaction('clips','readonly'); const rq=tx.objectStore('clips').get(key); rq.onsuccess=()=>ok(rq.result||null); rq.onerror=()=>ok(null); });
 }catch(e){ return null; } }
+async function dbDel(key){ const d=await db(); if(!d) return; try{
+  await new Promise((ok,no)=>{ const tx=d.transaction('clips','readwrite'); tx.objectStore('clips').delete(key); tx.oncomplete=ok; tx.onerror=no; });
+}catch(e){} }
 async function dbAll(){ const d=await db(); if(!d) return {}; try{
   return await new Promise((ok)=>{ const out={}; const tx=d.transaction('clips','readonly'); const st=tx.objectStore('clips'); const cur=st.openCursor();
     cur.onsuccess=e=>{ const c=e.target.result; if(c){ out[c.key]=c.value; c.continue(); } else ok(out); }; cur.onerror=()=>ok(out); });
@@ -789,18 +878,19 @@ const chime=()=>{tone(660,0.16,'triangle',0.16,0);tone(880,0.22,'triangle',0.16,
 const cheer=()=>{[523,659,784,1046].forEach((f,i)=>tone(f,0.22,'triangle',0.16,i*0.10));};
 const buzz =()=>{tone(200,0.18,'sawtooth',0.10,0);};
 const pop  =()=>{tone(520+Math.random()*240,0.10,'sine',0.14,0);};
-function unlockAudio(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){}
+function unlockAudio(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state!=='running' && actx.state!=='closed') actx.resume(); }catch(e){}   // WebKit can also report 'interrupted'
   if(speechEnabled){ try{ const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);pickVoice(); }catch(e){} } }
 
 /* =====================================================================
    SCREENS + helpers
    ===================================================================== */
 const screens={}; document.querySelectorAll('.screen').forEach(s=>screens[s.id]=s);
-function show(id){ Object.values(screens).forEach(s=>s.classList.toggle('on',s.id===id)); }
+function show(id){ Object.values(screens).forEach(s=>s.classList.toggle('on',s.id===id)); zEmit('show',{id}); }
 const $=s=>document.querySelector(s);
 function on(sel,fn){ const el=$(sel); if(el) el.addEventListener('click',e=>{ try{fn(e);}catch(err){console.warn(err);} }); }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function cardFace(it,withWord){
+  for(const f of FACE_HOOKS){ try{ const r=f(it,withWord); if(r!=null) return r; }catch(e){ console.warn('face hook',e); } }
   let face,word='';
   if(it.abc){ face=`<div class="ltr">${it.abc}<small>${it.low}</small></div>`;
     if(withWord) word=`<div class="word sm">${it.e} ${it.ex}</div>`; }
@@ -834,7 +924,7 @@ function buildThemes(){ const g=$('#themeGrid'); g.innerHTML='';
     g.appendChild(b);
   }
   THEMES.forEach(t=>{ const b=document.createElement('button');
-    const locked = adaptOn() && !ZM.isUnlocked(zmodel, t.id, now());
+    const locked = adaptOn() && (t.id in ZM.THEME_STAGE) && !ZM.isUnlocked(zmodel, t.id, now());
     b.className='theme'+(t.id===selTheme.id&&!locked?' sel':'')+(locked?' locked':'');
     b.innerHTML=`<span class="e">${t.icon}</span><span class="n">${t.name}</span>`+(locked?'<span class="lock">🔒</span>':'');
     b.addEventListener('click',()=>{
@@ -872,7 +962,7 @@ function startTap(){ mode='tap'; starsEl.style.display='none';
   const items=smartPick(selTheme.items, Math.min(6, selTheme.items.length));
   cardsEl.className='cards n'+(items.length<=4?2:3); cardsEl.innerHTML='';
   items.forEach(it=>{ const c=document.createElement('button'); c.className='card'; c.innerHTML=cardFace(it,true);
-    c.addEventListener('click',()=>{ c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); pop(); sayItem(it); if(ZM && zmodel){ ZM.recordTap(zmodel, it.key, now()); zSave(); } sparkleAt(c); });
+    c.addEventListener('click',()=>{ c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); pop(); sayItem(it); if(ZM && zmodel){ ZM.recordTap(zmodel, it.key, now()); zSave(); } sparkleAt(c); zEmit('unit',{mode:'tap',key:it.key}); });
     cardsEl.appendChild(c); });
   show('game');
 }
@@ -884,13 +974,13 @@ function startForZayn(){
   cardsEl.className='cards n'+(items.length<=4?2:3); cardsEl.innerHTML='';
   items.forEach(it=>{ const c=document.createElement('button'); c.className='card'; c.innerHTML=cardFace(it,true);
     c.addEventListener('click',()=>{ c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); pop(); sayItem(it);
-      if(ZM&&zmodel){ ZM.recordTap(zmodel,it.key,now()); zSave(); } sparkleAt(c); });
+      if(ZM&&zmodel){ ZM.recordTap(zmodel,it.key,now()); zSave(); } sparkleAt(c); zEmit('unit',{mode:'tap',key:it.key}); });
     cardsEl.appendChild(c); });
   show('game');
 }
 
 /* ===================== MODE 2 — FIND IT ===================== */
-let fRound=0, fTotal=5, fTarget=null, fLock=false, fWrongRecorded=false, hintT=null;
+let fRound=0, fTotal=5, fTarget=null, fLock=false, fWrongRecorded=false, hintT=null, fNextT=null, mNextT=null;
 function startFind(){ mode='find'; fRound=0; starsEl.style.display='flex'; renderStars(); nextFind(); show('game'); }
 function renderStars(){ starsEl.innerHTML=''; for(let i=0;i<fTotal;i++){ const s=document.createElement('span');
   s.className='star'+(i<fRound?' lit':''); s.textContent='⭐'; starsEl.appendChild(s); } }
@@ -908,8 +998,9 @@ function nextFind(){ fLock=false; fWrongRecorded=false; hideHint();
   }
   fTarget=pool[0];
   const opts=shuffle([fTarget,...pool.slice(1,choices)]);
-  promptEl.innerHTML=`Where's the <b>${promptLabel(fTarget)}</b>?`;
-  setTimeout(()=>{ sayPhrase('whereis',"Where's the"); setTimeout(()=>sayItem(fTarget),650); },300);
+  const proper=!!fTarget.proper;
+  promptEl.innerHTML=`Where's ${proper?'':'the '}<b>${promptLabel(fTarget)}</b>?`;
+  setTimeout(()=>{ if(proper) sayPhrase('whereisp',"Where's"); else sayPhrase('whereis',"Where's the"); setTimeout(()=>sayItem(fTarget),650); },300);
   cardsEl.className='cards n'+(opts.length<=2?2:3); cardsEl.innerHTML='';
   opts.forEach(it=>{ const c=document.createElement('button'); c.className='card'; c.innerHTML=cardFace(it,false);
     c.addEventListener('click',()=>pick(c,it)); cardsEl.appendChild(c); });
@@ -919,8 +1010,8 @@ function pick(card,it){ if(fLock) return;
   if(it===fTarget){ fLock=true; clearTimeout(hintT); hideHint();
     card.classList.add('right'); chime(); sayItem(it); sparkleAt(card);
     [...cardsEl.children].forEach(x=>{ if(x!==card) x.classList.add('dim'); });
-    fRound++; if(ZM && zmodel){ ZM.recordAnswer(zmodel, fTarget.theme, true, now()); zSave(); } renderStars();
-    setTimeout(()=>{ if(fRound>=fTotal) celebrate(); else nextFind(); },1100);
+    fRound++; if(ZM && zmodel){ ZM.recordAnswer(zmodel, fTarget.theme, true, now()); zSave(); } renderStars(); zEmit('unit',{mode:'find',key:it.key});
+    fNextT=setTimeout(()=>{ fNextT=null; if(fRound>=fTotal) celebrate(); else nextFind(); },1100);
   } else { card.classList.remove('wrong'); void card.offsetWidth; card.classList.add('wrong'); buzz();
     // record at most ONE wrong answer per round (mirrors fLock for correct answers) —
     // a toddler mashing six cards must not tank a mastered theme's EWMA (×0.7 each).
@@ -956,7 +1047,7 @@ function pickMatch(card,it){ if(mLock||card.classList.contains('right')) return;
     chime(); sayItem(it); sparkleAt(card); sparkleAt(mSel.card);
     [...cardsEl.children].forEach(x=>{ if(!x.classList.contains('right')) x.classList.add('dim'); });
     mRound++; if(ZM&&zmodel){ ZM.recordAnswer(zmodel,selTheme.id,true,now()); zSave(); } renderMatchStars();
-    setTimeout(()=>{ if(mRound>=fTotal) celebrate(); else nextMatch(); },1100);
+    mNextT=setTimeout(()=>{ mNextT=null; if(mRound>=fTotal) celebrate(); else nextMatch(); },1100);
   } else {                                                       // not a pair
     card.classList.remove('wrong'); void card.offsetWidth; card.classList.add('wrong'); buzz();
     if(!mWrongRecorded){ mWrongRecorded=true; if(ZM&&zmodel){ ZM.recordAnswer(zmodel,selTheme.id,false,now()); zSave(); } }
@@ -993,8 +1084,10 @@ function celebrate(){ $('#celeBig').innerHTML='<img src="assets/mascot.png" alt=
   if(ZM && zmodel){ const st=ZM.awardSticker(zmodel, now(), Math.random()); ZM.saveNow(zmodel);
     $('#celeP').innerHTML=`You earned a <span style="font-size:1.6em;vertical-align:middle">${st}</span> sticker!`; updateStickerChip(); }
   else { $('#celeP').textContent='Tap to keep playing'; }
-  setTimeout(()=>sayPhrase('great','Great job, Zayn!'),250); }
+  setTimeout(()=>sayPhrase('great','Great job, Zayn!'),250); zEmit('done',{mode}); }
 cele.addEventListener('click',()=>{ cele.classList.remove('on');
+  if(zEmit('celebrateClose',{mode})) return;              // e.g. Play with Chick moves to the next step
+  const rm = MODE_REG[mode]; if(rm){ if(rm.again){ try{ rm.again(); }catch(e){ console.warn(e); } } else goHome(); return; }
   if(mode==='find'){ fRound=0; startFind(); }
   else if(mode==='match'){ mRound=0; startMatch(); }
   else if(mode==='trace'){ show('home'); } });
@@ -1026,6 +1119,7 @@ function popBubble(b){
   if(b.classList.contains('burst')) return;
   const it=ITEM_BY_KEY[b.dataset.key];
   b.classList.add('burst'); pop(); if(it){ sayItem(it); if(ZM&&zmodel){ ZM.recordTap(zmodel,it.key,now()); zSave(); } }
+  zEmit('unit',{mode:'pop',key:it?it.key:null});
   sparkleAt(b);
   setTimeout(()=>respawnBubble(b,0.15),340);
 }
@@ -1078,11 +1172,11 @@ function strikeKey(i,dur){ const el=$('#musicKeys').children[i]; if(!el) return;
 function buildKeys(){ const k=$('#musicKeys'); if(k.children.length) return;
   NOTES.forEach((nt,i)=>{ const b=document.createElement('button'); b.className='key';
     b.style.background=`linear-gradient(180deg,${nt.c},${nt.c}CC)`; b.textContent=nt.n;
-    b.addEventListener('pointerdown',e=>{ e.preventDefault(); strikeKey(i,0.5); sparkleAt(b); },{passive:false});
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); strikeKey(i,0.5); sparkleAt(b); zEmit('unit',{mode:'music'}); },{passive:false});
     k.appendChild(b); }); }
 function playTwinkle(){ stopSong(); const BEAT=420; let t=200;
   TWINKLE.forEach(([i,d])=>{ songTimers.push(setTimeout(()=>strikeKey(i,d*BEAT/1000),t)); t+=d*BEAT; });
-  songTimers.push(setTimeout(stopSong,t+300)); }
+  songTimers.push(setTimeout(()=>{ stopSong(); zEmit('unit',{mode:'music',song:true}); },t+300)); }
 function startMusic(){ mode='music'; buildKeys(); show('music'); }
 
 /* ===================== STICKER BOOK ===================== */
@@ -1112,7 +1206,7 @@ pad.addEventListener('pointermove',e=>{ if(!drawing) return; e.preventDefault();
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   evs.forEach(ev=>{ const p=padPos(ev); pctx.strokeStyle=brush; pctx.lineWidth=3+p.p*12;
     pctx.beginPath(); pctx.moveTo(last.x,last.y); pctx.lineTo(p.x,p.y); pctx.stroke(); last=p; }); },{passive:false});
-function endStroke(){ if(!drawing) return; drawing=false; strokeCount++;
+function endStroke(){ if(!drawing) return; drawing=false; strokeCount++; zEmit('unit',{mode:'draw'});
   if(strokeCount%6===0) speak(['Beautiful!','Wow!','Nice drawing, Zayn!','Pretty!'][Math.floor(Math.random()*4)]); }
 pad.addEventListener('pointerup',endStroke); pad.addEventListener('pointercancel',endStroke); pad.addEventListener('pointerleave',endStroke);
 on('#drawClear',()=>{ pctx.fillStyle='#fff'; pctx.fillRect(0,0,innerWidth,innerHeight); chime(); });
@@ -1185,7 +1279,7 @@ function traceCoverage(){
 }
 
 function celebrateTrace(){
-  burstConfetti(); cheer(); playClip(TRACE_ITEMS[tIdx].key);
+  burstConfetti(); cheer(); playClip(TRACE_ITEMS[tIdx].key); zEmit('unit',{mode:'trace',key:TRACE_ITEMS[tIdx].key});
   clearTimeout(celebT);
   celebT=setTimeout(()=>{ celebT=null;
     if(tIdx<TRACE_ITEMS.length-1){ tIdx++; renderTrace(); clearInk(); }
@@ -1219,12 +1313,16 @@ on('#traceClear',()=>{ clearInk(); chime(); });
    GROWN-UP RECORDER — getUserMedia + MediaRecorder. Saves each clip to
    IndexedDB and (if voice_server.py is running) bakes a .m4a file too.
    ===================================================================== */
-const RECITEMS = THEMES.flatMap(t=>t.items.map(it=>({
+const EXTRA_REC = [];   // {key,w,e,group} added by modules (animal sounds, song lines, family names)
+let RECITEMS = [];
+function rebuildRecItems(){ RECITEMS = THEMES.flatMap(t=>t.items.map(it=>({
     key:it.key,
     w: it.w || (it.abc?`${it.abc} — ${it.ex}`:'') || it.tr || '',
     e: it.e || it.abc || it.har || '💬',
     ar: it.ar, group:t.name })))
-  .concat(PHRASES.map(p=>({key:p.key,w:p.w,e:'💬',group:'Phrases Zayn hears'})));
+  .concat(PHRASES.map(p=>({key:p.key,w:p.w,e:'💬',group:'Phrases Zayn hears'})))
+  .concat(EXTRA_REC); }
+rebuildRecItems();
 let micStream=null, mediaRec=null, recChunks=[], recTargetKey=null, recRowEl=null;
 
 function recBanner(msg,bad){ const b=$('#recBanner'); b.textContent=msg; b.classList.toggle('on',!!msg); b.style.background=bad?'#c0392b':'var(--p-wonder)'; }
@@ -1241,13 +1339,14 @@ function recMime(){ const c=['audio/mp4','audio/aac','audio/webm;codecs=opus','a
 
 async function startRec(key,onStop){
   const s=await ensureMic(); if(!s) return false;
-  recTargetKey=key; recChunks=[];
-  try{ const mime=recMime(); mediaRec=mime?new MediaRecorder(s,{mimeType:mime}):new MediaRecorder(s); }
+  // each recording owns its recorder + chunks: stopping A and starting B at once must not mix A's last bytes into B
+  recTargetKey=key; const chunks=[]; let rec=null;
+  try{ const mime=recMime(); rec=mime?new MediaRecorder(s,{mimeType:mime}):new MediaRecorder(s); }
   catch(e){ recBanner('Could not start recording.',true); return false; }
-  mediaRec.ondataavailable=e=>{ if(e.data&&e.data.size) recChunks.push(e.data); };
-  mediaRec.onstop=async()=>{ const blob=new Blob(recChunks,{type:(mediaRec.mimeType||'audio/mp4')});
+  rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  rec.onstop=async()=>{ const blob=new Blob(chunks,{type:(rec.mimeType||'audio/mp4')});
     await saveClip(key,blob); if(onStop) onStop(blob); };
-  mediaRec.start(); return true;
+  mediaRec=rec; recChunks=chunks; rec.start(); return true;
 }
 function stopRec(){ try{ if(mediaRec&&mediaRec.state!=='inactive') mediaRec.stop(); }catch(e){} }
 
@@ -1373,6 +1472,8 @@ function buildDash(){
         <button class="dbtn ghost" id="stAuto">Auto</button>
         <button class="dbtn ghost" id="stPlus">+</button></div>
     </div>
+    <div class="dashcard" id="sayCard"></div>
+    <div class="dashcard" id="timeCard"></div>
     <div class="dashcard">
       <h3>What he knows</h3>
       <p><b>Mastered:</b></p><div class="chips">${mastered.length?mastered.map(n=>`<span class="chip">${n}</span>`).join(''):'<span class="chip new">none yet</span>'}</div>
@@ -1400,7 +1501,47 @@ function buildDash(){
   on('#dashReset',()=>{ if(confirm("Reset all of Zayn's progress?")){ zmodel=ZM.defaultModel(); ZM.saveNow(zmodel); buildDash(); } });
   on('#dashExport',()=>dashExport());
   on('#dashImport',()=>dashImport());
-  buildWeekCard();
+  buildWeekCard(); buildSayCard(); buildTimeCard();
+}
+/* ---- v3: words Zayn SAYS (parent taps a word the first time they hear him say it) ----
+   CDC "Learn the Signs. Act Early." (2022): by 18 mo most children try to say 3+ words besides
+   mama/dada; by 24 mo they put two words together ("more milk"). Shown as context, not a grade. */
+const SAY_EXTRA=[['more','More','➕'],['no','No','🙅'],['uhoh','Uh-oh','😮'],['byebye','Bye-bye','👋'],['hi','Hi','🙋'],
+  ['up','Up','⬆️'],['alldone','All done','✅'],['please','Please','🙏'],['thankyou','Thank you','💛'],['yes','Yes','👍'],
+  ['mine','Mine','✋'],['go','Go','🏁'],['again','Again','🔁'],['open','Open','📂'],['night','Night-night','🌙'],['wow','Wow','🤩']];
+const SAY_THEMES=['people','body','animals','food','home','go','actions','colors','nature','feelings','arabic'];
+function buildSayCard(){
+  const c=$('#sayCard'); if(!c||!ZM||!zmodel||!ZM.setSaid) return;
+  const said=zmodel.said||{};
+  const n=ZM.saidCount(zmodel), month=ZM.saidSince(zmodel, now(), 30);
+  const chip=(key,label,e)=>`<button class="saychip${said[key]?' on':''}" data-say="${key}">${e?e+' ':''}${label}</button>`;
+  let html=`<h3>🗣️ Words Zayn says</h3>
+    <div class="saybig"><b>${n}</b><span>word${n===1?'':'s'} heard so far${month?` · +${month} in the last 30 days`:''}</span></div>
+    <p class="saynote">Tap a word the first time you hear him <b>say</b> it (not just understand it). For context, the CDC milestone checklist says most children try 3 or more words besides "mama/dada" by 18 months, and put two words together ("more milk") by 24 months.</p>
+    <div class="saywrap"><div class="saygrp">Everyday words</div><div class="chips">${SAY_EXTRA.map(([k,w,e])=>chip('said-'+k,w,e)).join('')}</div>`;
+  SAY_THEMES.forEach(id=>{ const t=THEMES.find(x=>x.id===id); if(!t) return;
+    html+=`<div class="saygrp">${t.name}</div><div class="chips">${t.items.map(it=>chip(it.key, it.w||it.tr||'', it.photo?'':(it.e||''))).join('')}</div>`; });
+  c.innerHTML=html+'</div>';
+  c.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.say;
+    ZM.setSaid(zmodel,k,!zmodel.said?.[k],now()); ZM.saveNow(zmodel);
+    b.classList.toggle('on',!!zmodel.said[k]); if(zmodel.said[k]) chime();
+    const nn=ZM.saidCount(zmodel); const bb=c.querySelector('.saybig b'); if(bb) bb.textContent=nn; }));
+}
+/* ---- v3: play time (minutes of kid-screen play per day, recorded by the Play-with-Chick timer) + session length ---- */
+function buildTimeCard(){
+  const c=$('#timeCard'); if(!c||!ZM||!zmodel||!ZM.recentMinutes) return;
+  const days=ZM.recentMinutes(zmodel, now(), 7), max=Math.max(10,...days.map(d=>d.min));
+  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today=days[days.length-1].min;
+  const opts=[0,10,15,20,30], cur=(zmodel.sessionMin==null?15:zmodel.sessionMin);
+  c.innerHTML=`<h3>⏱️ Play time</h3>
+    <p class="saynote" style="margin:0">${Math.round(today)} min today · ${Math.round(days.reduce((a,d)=>a+d.min,0))} min this week. Counts only time in the games (not menus or this page).</p>
+    <div class="bars">${days.map((d,i)=>{ const dt=new Date(d.day+'T12:00:00');
+      return `<div class="bar${i===days.length-1?' today':''}"><b>${d.min?Math.round(d.min):''}</b><i style="height:${Math.max(3,Math.round(d.min/max*100))}%"></i><em>${i===days.length-1?'Today':dn[dt.getDay()]}</em></div>`; }).join('')}</div>
+    <div class="dashrow" style="margin-top:10px"><b>Chick says night-night after:</b>
+      ${opts.map(m=>`<button class="dbtn ghost${m===cur?' on':''}" data-sess="${m}">${m?m+' min':'Off'}</button>`).join('')}</div>
+    <p class="saynote" style="margin-top:8px">The AAP recommends short sessions that a grown-up shares at this age. When time is up, Chick falls asleep and the games pause; hold the 🌙 for 3 seconds to keep playing.</p>`;
+  c.querySelectorAll('[data-sess]').forEach(b=>b.addEventListener('click',()=>{ zmodel.sessionMin=+b.dataset.sess; ZM.saveNow(zmodel); buildTimeCard(); chime(); }));
 }
 function dashExport(){ const blob=new Blob([JSON.stringify(zmodel)],{type:'application/json'});
   const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='zayn-model.json'; a.click();
@@ -1425,7 +1566,7 @@ function buildWall(segId){
                : it.har ? `<span class="wh">${it.har}</span>`
                : it.anum ? `<span class="wh">${it.anum}</span>`
                : it.num ? `<span class="wl">${it.num}</span>` : '';
-    b.addEventListener('click',()=>{ b.classList.remove('wpop'); void b.offsetWidth; b.classList.add('wpop'); pop(); sayItem(it); if(ZM && zmodel){ ZM.recordTap(zmodel, it.key, now()); zSave(); } sparkleAt(b); });
+    b.addEventListener('click',()=>{ b.classList.remove('wpop'); void b.offsetWidth; b.classList.add('wpop'); pop(); sayItem(it); if(ZM && zmodel){ ZM.recordTap(zmodel, it.key, now()); zSave(); } sparkleAt(b); zEmit('unit',{mode:'wall',key:it.key}); });
     g.appendChild(b);
   });
 }
@@ -1436,7 +1577,7 @@ function openWall(){ buildWall('abc'); show('wall'); }
    ===================================================================== */
 on('#startBtn',()=>{ unlockAudio(); buildThemes(); updateStickerChip(); show('home'); chime(); setTimeout(()=>sayPhrase('hi','Hi Zayn!'),200); });
 document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{ try{
-  const m=btn.dataset.mode; chime();
+  const m=btn.dataset.mode; unlockAudio(); chime();
   if(m==='tap') startTap(); else if(m==='pop') startPop(); else if(m==='find') startFind();
   else if(m==='match') startMatch(); else if(m==='music') startMusic();
   else if(m==='wall') openWall(); else if(m==='trace') openTrace();
@@ -1458,13 +1599,7 @@ function makeHold(el, ms, fn){
   el.addEventListener('pointerdown',start,{passive:false});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,cancel));
 }
-makeHold($('#gameHome'),   1000, ()=>show('home'));
-makeHold($('#popHome'),    1000, ()=>{ stopPop(); show('home'); });
-makeHold($('#musicHome'),  1000, ()=>{ stopSong(); show('home'); });
-makeHold($('#drawHome'),   1000, ()=>show('home'));
-makeHold($('#traceHome'),  1000, ()=>{ clearTimeout(celebT); celebT=null; show('home'); });
-makeHold($('#wallHome'),   1000, ()=>show('home'));
-makeHold($('#stickersHome'),1000, ()=>show('home'));
+['#gameHome','#popHome','#musicHome','#drawHome','#traceHome','#wallHome','#stickersHome'].forEach(sel=>makeHold($(sel),1000,()=>goHome()));
 
 /* parent gate: the gear opens only after a 1.8s hold, so little fingers can't
    wander into the recorder. A quick tap shows a hint instead. */
@@ -1480,9 +1615,9 @@ makeHold($('#stickersHome'),1000, ()=>show('home'));
   gear.addEventListener('pointerdown',start,{passive:false});
   gear.addEventListener('pointerup',cancel); gear.addEventListener('pointercancel',cancel); gear.addEventListener('pointerleave',cancel);
 })();
-on('#recHome',()=>{ stopRec(); show('home'); });
+on('#recHome',()=>{ stopRec(); unlockAudio(); show('home'); });
 on('#toDash',()=>{ if(ZM&&zmodel){ buildDash(); show('dash'); } });
-on('#dashHome',()=>{ show('home'); });
+on('#dashHome',()=>{ unlockAudio(); show('home'); });
 on('#guidedBtn',()=>{ openGuide(); });
 on('#exportBtn',()=>{ exportPack(); });
 on('#gameSpeak',()=>{ if(mode==='find'&&fTarget) sayItem(fTarget); else sayPhrase('tap','Tap a picture'); });
@@ -1490,13 +1625,113 @@ on('#gameSpeak',()=>{ if(mode==='find'&&fTarget) sayItem(fTarget); else sayPhras
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('dblclick',e=>e.preventDefault());
 
+
+/* =====================================================================
+   ZApp — the v3 extension kit. Modules in js/*.js plug in through this.
+   Contract: docs/superpowers/specs/2026-11-29-zayn-v3-big-kid.md
+   ===================================================================== */
+const MODE_REG = {};
+let activeExt = null;                       // id of the registered (module) mode currently open
+function stopCoreModes(){ try{ stopPop(); }catch(e){} try{ stopSong(); }catch(e){}
+  try{ clearTimeout(fNextT); fNextT=null; clearTimeout(mNextT); mNextT=null; }catch(e){}
+  try{ clearTimeout(celebT); celebT=null; }catch(e){} try{ hideHint(); clearTimeout(hintT); }catch(e){} try{ stopRec(); }catch(e){} }
+function goHome(){
+  if(activeExt && MODE_REG[activeExt] && MODE_REG[activeExt].stop){ try{ MODE_REG[activeExt].stop(); }catch(e){ console.warn(e); } }
+  activeExt=null; stopCoreModes(); cele.classList.remove('on'); show('home'); zEmit('home',{});
+}
+function registerScreen(id, html, opts){
+  opts=opts||{};
+  let sec=document.getElementById(id);
+  if(!sec){ sec=document.createElement('section'); sec.className='screen'; sec.id=id;
+    document.body.insertBefore(sec, document.getElementById('guide')); }
+  sec.innerHTML=html||'';
+  if(opts.home!==false){ const h=document.createElement('button'); h.className='iconbtn kidhome'; h.textContent='🏠';
+    h.setAttribute('aria-label','Home (hold)'); sec.appendChild(h); makeHold(h,1000,()=>goHome()); }
+  screens[id]=sec; return sec;
+}
+const GROUP_ORDER=['play','sing','think','make'];
+function registerMode(m){
+  if(!m||!m.id||MODE_REG[m.id]) return;
+  MODE_REG[m.id]=m;
+  const grp=document.querySelector(`.grp[data-group="${m.group||'play'}"] .moderow`) || document.querySelector('.grp .moderow');
+  const b=document.createElement('button'); b.className='mode ext'; b.dataset.ext=m.id;
+  b.style.background=m.color||'linear-gradient(160deg,#7FD0A0,#3FAE6E)';
+  b.innerHTML=`<span class="ico">${m.ico||'⭐'}</span>${m.label||m.id}`;
+  b.addEventListener('click',()=>{ try{ unlockAudio(); chime(); openMode(m.id); }catch(e){ console.warn(e); } });
+  if(m.order!=null){ b.style.order=m.order; }
+  grp.appendChild(b);
+}
+function openMode(id, opts){
+  const core={tap:startTap,pop:startPop,find:startFind,match:startMatch,music:startMusic,wall:openWall,trace:openTrace,
+              draw:()=>{ sizePad(); buildPalette(); strokeCount=0; show('draw'); }, forzayn:()=>{ if(adaptOn()) startForZayn(); else startTap(); }};
+  if(activeExt && activeExt!==id && MODE_REG[activeExt] && MODE_REG[activeExt].stop){ try{ MODE_REG[activeExt].stop(); }catch(e){} }
+  activeExt=null; stopCoreModes();
+  if(core[id]){ mode = (id==='draw'?'draw':mode); core[id](opts); return true; }
+  const m=MODE_REG[id]; if(!m) return false;
+  activeExt=id; mode=id; m.start(opts||{}); return true;
+}
+function addTheme(t, opts){
+  if(!t||!t.id) return; removeTheme(t.id, true);
+  t.items.forEach(it=>{ it.key = t.id+'-'+(it.k || String(it.w||'').toLowerCase().replace(/[^a-z0-9]+/g,'')); it.theme=t.id; ITEM_BY_KEY[it.key]=it; });
+  if(opts&&opts.first) THEMES.unshift(t); else THEMES.push(t);
+  rebuildRecItems(); if(screens.home.classList.contains('on')) buildThemes();
+}
+function removeTheme(id, quiet){
+  const i=THEMES.findIndex(x=>x.id===id); if(i<0) return;
+  THEMES[i].items.forEach(it=>{ delete ITEM_BY_KEY[it.key]; });
+  THEMES.splice(i,1); if(selTheme && selTheme.id===id) selTheme=THEMES[0];
+  if(!quiet){ rebuildRecItems(); if(screens.home.classList.contains('on')) buildThemes(); }
+}
+function unlockedItems(ids){
+  const allow = ids || (adaptOn()? ZM.unlockedThemes(zmodel, now()) : THEMES.map(t=>t.id));
+  const out=[]; THEMES.forEach(t=>{ if(allow.includes(t.id) || !(ZM && ZM.THEME_STAGE && t.id in ZM.THEME_STAGE)) out.push(...t.items); });
+  return out;
+}
+function setHero(fn){ const h=$('#heroBtn'); if(!h) return; h.hidden=!fn; $('#homeMain').classList.toggle('nohero',!fn);
+  h.onclick = fn ? ()=>{ try{ unlockAudio(); chime(); fn(); }catch(e){ console.warn(e); } } : null; }
+function addGrownupTile(t){ const box=$('#grownTiles'); if(!box||!t||box.querySelector(`[data-gt="${t.id}"]`)) return;
+  const b=document.createElement('button'); b.className='gtile'; b.dataset.gt=t.id;
+  b.innerHTML=`<span class="gi">${t.ico||'⚙️'}</span>${t.label||t.id}`;
+  b.addEventListener('click',()=>{ try{ t.open(); }catch(e){ console.warn(e); } }); box.appendChild(b); }
+function addRecKeys(list){ (list||[]).forEach(x=>{ if(x&&x.key&&!EXTRA_REC.some(y=>y.key===x.key)) EXTRA_REC.push(x); }); rebuildRecItems(); }
+
+zOn('show', d=>{ if(d && d.id==='home'){ try{ buildThemes(); updateStickerChip(); }catch(e){} } });
+window.ZApp = {
+  version: 3,
+  $, show, goHome, openMode, registerScreen, registerMode, registerFace:(fn)=>{ if(typeof fn==='function') FACE_HOOKS.push(fn); },
+  addTheme, removeTheme, themes:()=>THEMES, item:(k)=>ITEM_BY_KEY[k], selTheme:()=>selTheme, setTheme:(id)=>{ const t=THEMES.find(x=>x.id===id); if(t) selTheme=t; },
+  unlockedItems, smartPick, shuffle, cardFace, promptLabel, fallbackText,
+  sayItem, sayKey, speak, sayPhrase, playClip, hasClip, stopAudio:()=>{ try{ if(curAudio){ curAudio.pause(); curAudio=null; } }catch(e){} try{ speechSynthesis.cancel(); }catch(e){} },
+  tone, chime, cheer, buzz, pop, audioCtx:()=>actx, unlockAudio, sparkleAt, burstConfetti,
+  unit:(modeId,key)=>{ if(key && ZM && zmodel){ ZM.recordTap(zmodel,key,now()); zSave(); } zEmit('unit',{mode:modeId,key}); },
+  answer:(themeId,correct)=>{ if(ZM && zmodel && themeId){ ZM.recordAnswer(zmodel,themeId,!!correct,now()); zSave(); } },
+  complete:(modeId)=>{ if(modeId) mode=modeId; celebrate(); },
+  on:zOn, off:zOff, emit:zEmit,
+  model:()=>zmodel, save:zSave, saveNow:zFlush, ZM, now, adaptOn,
+  refreshThemes:()=>{ try{ buildThemes(); }catch(e){} },
+  openRec:()=>{ try{ unlockAudio(); openRec(); }catch(e){ console.warn(e); } },
+  deleteClip: async (key)=>{ await dbDel(key); try{ if(clipURLs[key]){ URL.revokeObjectURL(clipURLs[key]); delete clipURLs[key]; } }catch(e){} },
+  stopActive:()=>{ if(activeExt && MODE_REG[activeExt] && MODE_REG[activeExt].stop){ try{ MODE_REG[activeExt].stop(); }catch(e){ console.warn(e); } }
+    activeExt=null; stopCoreModes(); try{ if(curAudio){ curAudio.pause(); curAudio=null; } }catch(e){} },
+  makeHold, mascot:'assets/mascot.png', setHero, addGrownupTile, addRecKeys,
+  rec:{ ensureMic, startRec, stopRec, saveClip, get secure(){ return SECURE; } },
+  db:{ get:dbGet, put:dbPut }, mode:()=>mode, activeExt:()=>activeExt, modes:()=>Object.keys(MODE_REG),
+};
+
 /* boot */
 loadAudioIndex();
 if(ZM && zmodel){ ZM.recordUse(zmodel, now()); zSave(); }   // day-streak mark
 /* register the offline service worker (ignored on file://) */
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+window.addEventListener('load',()=>{ const m=/^#mode=([\w-]+)/.exec(location.hash||''); if(m){ setTimeout(()=>{ unlockAudio(); buildThemes(); openMode(m[1]); },60); } });
 if(location.hash==='#dash'){ window.addEventListener('load',()=>{ unlockAudio(); buildThemes(); if(ZM&&zmodel){ buildDash(); show('dash'); } }); }
 
 </script>
+<!-- v3 modules (each plugs in through window.ZApp; a missing file is harmless) -->
+<script defer src="js/family.js"></script>
+<script defer src="js/songs.js"></script>
+<script defer src="js/hands.js"></script>
+<script defer src="js/peekaboo.js"></script>
+<script defer src="js/adventure.js"></script>
 </body>
 </html>

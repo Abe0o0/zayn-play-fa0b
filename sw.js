@@ -7,9 +7,10 @@
    assets, plus Google Fonts. Bump CACHE to ship updates.
    AUDIO list below is generated from assets/audio/*.m4a on disk — regenerate
    it when clips are added or removed. */
-const CACHE = 'zayn-v11';
+const CACHE = 'zayn-v12';
 const CORE = [
   './', 'play.html', 'index.html', 'zayn-model.js', 'manifest.webmanifest',
+  'js/family.js', 'js/songs.js', 'js/hands.js', 'js/peekaboo.js', 'js/adventure.js',
   'apple-touch-icon.png', 'assets/icon-192.png', 'assets/icon-512.png',
   'assets/icon-512-maskable.png', 'assets/mascot.png',
   'assets/audio/manifest.json'
@@ -88,15 +89,20 @@ self.addEventListener('fetch', e => {
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !isFont) return;            // let other requests pass through
 
-  // network-first for things that change (the HTML + the audio manifest) so
+  // network-first for things that change (the HTML, ALL code, the audio manifest) so
   // newly-added words/clips show up without a version bump; fall back to cache offline.
+  // v12: .js is network-first too — a fresh play.html with a stale cache-first
+  // zayn-model.js / module was a version skew that broke the app after an update.
   const netFirst = sameOrigin &&
-    (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('manifest.json'));
+    (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.js') ||
+     url.pathname.endsWith('manifest.json') || url.pathname.endsWith('.webmanifest'));
 
   if (netFirst) {
     e.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        // revalidate with the server every time (GitHub Pages sends max-age=600, so a plain
+        // fetch could hand back a 10-minute-old copy of one file next to a fresh copy of another)
+        const res = await fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' });
         // only cache good responses — a cached 404/error page would be served
         // offline forever, replacing a previously-working cached copy.
         if (res.ok) { const c = await caches.open(CACHE); c.put(req, res.clone()); }

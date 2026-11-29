@@ -30,6 +30,9 @@
              stickers: [], // earned rewards [{e, ts}] — awardSticker appends
              daysUsed: {}, // 'YYYY-MM-DD': 1 for each day the app was opened — feeds streak()
              slowVoice: true, // slow, clearer speech for a toddler (clips time-stretched at play)
+             said: {},        // v3: words the parents have HEARD Zayn say {key: firstHeardTs}
+             minutes: {},     // v3: 'YYYY-MM-DD': minutes of active play (kid screens only)
+             sessionMin: 15,  // v3: wind-down after this many minutes of play in one sitting (0 = off)
              simple: false, updatedTs: 0 };
   }
 
@@ -119,6 +122,35 @@
     if (!model.daysUsed[dayKey(t)]) t -= 86400000;
     while (model.daysUsed[dayKey(t)]) { n++; t -= 86400000; }
     return n;
+  }
+
+  // ---- v3: words he says (parent-logged expressive vocabulary) ----
+  function setSaid(model, key, on, nowMs) {
+    if (!model.said || typeof model.said !== 'object') model.said = {};
+    if (on) { if (!model.said[key]) model.said[key] = nowMs; } else { delete model.said[key]; }
+    model.updatedTs = nowMs; return model;
+  }
+  function saidCount(model) { return model.said ? Object.keys(model.said).length : 0; }
+  // words first heard in the last `days` days
+  function saidSince(model, nowMs, days) {
+    if (!model.said) return 0; const cut = nowMs - days * 86400000;
+    return Object.values(model.said).filter(ts => ts >= cut).length;
+  }
+
+  // ---- v3: play minutes per day ----
+  function addMinutes(model, nowMs, mins) {
+    if (!(mins > 0)) return model;
+    if (!model.minutes || typeof model.minutes !== 'object') model.minutes = {};
+    const k = dayKey(nowMs);
+    model.minutes[k] = Math.round(((model.minutes[k] || 0) + mins) * 100) / 100;
+    model.updatedTs = nowMs; return model;
+  }
+  // [{day:'YYYY-MM-DD', min:n}] oldest → newest, for the last `days` days (today included)
+  function recentMinutes(model, nowMs, days) {
+    const out = [];
+    for (let i = days - 1; i >= 0; i--) { const k = dayKey(nowMs - i * 86400000);
+      out.push({ day: k, min: (model.minutes && model.minutes[k]) || 0 }); }
+    return out;
   }
 
   // A backup/restore payload must look like a real v1 model — not, say, a voice
@@ -240,7 +272,8 @@
     return { weekKey, stage, generatedTs: (model.updatedTs || 0), days };
   }
 
-  return { STORAGE_KEY, CORRUPT_KEY, DOB, THEME_STAGE, CHOICES_BY_STATUS, PILLARS, clamp, defaultModel, monthsOld, ageStage,
+  return { setSaid, saidCount, saidSince, addMinutes, recentMinutes,
+           STORAGE_KEY, CORRUPT_KEY, DOB, THEME_STAGE, CHOICES_BY_STATUS, PILLARS, clamp, defaultModel, monthsOld, ageStage,
            themeMastery, themeStatus, stageThemes, stageMastered, autoStage, effectiveStage,
            isUnlocked, unlockedThemes, topInterests, recordTap, recordAnswer, findChoices,
            STICKER_POOL, awardSticker, dayKey, recordUse, streak,
