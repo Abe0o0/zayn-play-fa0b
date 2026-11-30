@@ -290,6 +290,7 @@ const bufs = {};
 function unlock(){
   if (unlocked){ if (actx && actx.state !== 'running') actx.resume(); return; }
   unlocked = true;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}   // iOS: play even when muted
   try { actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch(e){}
   try { speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch(e){}
   // one reusable <audio> for Jessica's words, primed inside this tap so iOS lets it play later
