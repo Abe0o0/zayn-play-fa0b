@@ -1,0 +1,23 @@
+Real animal recordings: all from Freesound (freesound.org), every one licensed CC0 1.0 (public domain, no attribution required).
+Credited anyway, with thanks. Each clip was trimmed to its clearest call, high-passed at 70 Hz, level-matched (-17 dBFS active RMS, peaks <= -1 dBFS), AAC 96 kbps mono.
+Picked by Apple's on-device SoundAnalysis classifier (confidence for the right animal) + noise floor + download count.
+
+bee.m4a       Department64 - "BEE_buzzin_02.wav" (cut 1.25-2.30s) https://freesound.org/people/Department64/sounds/103047/
+bird.m4a      Lizardhood - "Birds Chirping.wav" (cut 19.91-21.91s) https://freesound.org/people/Lizardhood/sounds/427040/
+cat.m4a       tuberatanka - "cat meow" (cut 0.07-1.52s) https://freesound.org/people/tuberatanka/sounds/110011/
+chicken.m4a   Breviceps - "Chicken clucking" (cut 6.71-8.91s) https://freesound.org/people/Breviceps/sounds/456803/
+cow.m4a       felix.blume - "Cow mooing in south of France (Limousin)" (cut 0.15-2.62s) https://freesound.org/people/felix.blume/sounds/163727/
+dog.m4a       LeandiViljoen - "Dogs Barking.wav" (cut 2.37-4.37s) https://freesound.org/people/LeandiViljoen/sounds/501719/
+donkey.m4a    felix.blume - "Donkey braying loud with distant village atmosphere, close recording" (cut 0.00-3.60s) https://freesound.org/people/felix.blume/sounds/705300/
+duck.m4a      D4XX - "Ducks" (cut 0.57-2.57s) https://freesound.org/people/D4XX/sounds/607226/
+elephant.m4a  D.jones - "Elephant Trumpets Growls.flac" (cut 0.00-1.42s) https://freesound.org/people/D.jones/sounds/527845/
+frog.m4a      betterchinese - "Frog croaking sound effect" (cut 0.00-1.97s) https://freesound.org/people/betterchinese/sounds/354132/
+goat.m4a      Kinoton - "Single Goat Bleating 2x" (cut 2.01-3.22s) https://freesound.org/people/Kinoton/sounds/581240/
+horse.m4a     3bagbrew - "horse.mp3" (cut 3.35-4.50s) https://freesound.org/people/3bagbrew/sounds/59569/
+lion.m4a      Bidone - "Lions two.mp3" (cut 4.69-6.08s) https://freesound.org/people/Bidone/sounds/69571/
+llama.m4a     gtg777 - "Alpaca noises" (cut 0.00-1.68s) https://freesound.org/people/gtg777/sounds/623809/
+owl.m4a       Breviceps - "Owl Hoot" (cut 2.67-4.39s) https://freesound.org/people/Breviceps/sounds/465697/
+pig.m4a       zachrau - "Pigs oinking" (cut 3.63-5.66s) https://freesound.org/people/zachrau/sounds/449577/
+rooster.m4a   BenjaminNelan - "Rooster Crow 1" (cut 0.07-2.06s) https://freesound.org/people/BenjaminNelan/sounds/435508/
+sheep.m4a     Gitanki - "sheep.wav" (cut 0.57-2.12s) https://freesound.org/people/Gitanki/sounds/172712/
+turkey.m4a    DrDufus - "Turkeys gobbling in barn.mp3" (cut 0.00-2.08s) https://freesound.org/people/DrDufus/sounds/417327/

@@ -89,7 +89,7 @@ const ANIMALS = [
   { id:'cow',   file:'cow.glb',   word:'Cow',   sound:'Moo!',        clip:'animals-cow',   h:1.55, at:[-3.9, 0.2],  face: 1.0, bg:'#ffe3e8' },
   { id:'sheep', file:'sheep.glb', word:'Sheep', sound:'Baa baa!',    clip:'animals-sheep', h:1.05, at:[-1.75, 1.75], face: 0.8, bg:'#eef0ff' },
   { id:'pig',   file:'pig.glb',   word:'Pig',   sound:'Oink oink!',  clip:null,            h:0.92, at:[0.15, 2.45], face: 0.75, bg:'#ffe9f0' },
-  { id:'pug',   file:'pug.glb',   word:'Dog',   sound:'Woof woof!',  clip:'animals-dog',   h:0.78, at:[1.95, 1.75], face:-0.7, bg:'#fff1d6' },
+  { id:'pug',   file:'pug.glb',   word:'Dog',   sfx:'dog',   sound:'Woof woof!',  clip:'animals-dog',   h:0.78, at:[1.95, 1.75], face:-0.7, bg:'#fff1d6' },
   { id:'horse', file:'horse.glb', word:'Horse', sound:'Neigh!',      clip:'animals-horse', h:1.85, at:[3.95, 0.2],  face:-1.0, bg:'#e6f6e9' },
   { id:'llama', file:'llama.glb', word:'Llama', sound:'Hmmm!',       clip:null,            h:1.9,  at:[1.6, -1.3],  face:-0.75, bg:'#f3ecff' },
 ];
@@ -283,12 +283,50 @@ function buildTray(imgs){
   });
 }
 
-/* ---------- sound: Jessica's clips where we have them, the iPad voice otherwise ---------- */
-let unlocked = false, actx = null;
+/* ---------- sound: real animal recordings (CC0, Web Audio), then Jessica says the name ---------- */
+const SFX_BASE = '../../assets/sfx/animals/';
+let unlocked = false, actx = null, voiceEl = null, curSrc = null;
+const bufs = {};
 function unlock(){
-  if (unlocked) return; unlocked = true;
+  if (unlocked){ if (actx && actx.state !== 'running') actx.resume(); return; }
+  unlocked = true;
   try { actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch(e){}
   try { speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch(e){}
+  // one reusable <audio> for Jessica's words, primed inside this tap so iOS lets it play later
+  try {
+    voiceEl = new Audio(); voiceEl.preload = 'auto'; voiceEl.defaultPlaybackRate = .85;
+    voiceEl.preservesPitch = voiceEl.webkitPreservesPitch = true;
+    voiceEl.muted = true; voiceEl.src = AUDIO_BASE + 'animals-cow.m4a';
+    voiceEl.play().then(() => { voiceEl.pause(); voiceEl.muted = false; }).catch(() => { voiceEl.muted = false; });
+  } catch(e){}
+  loadSounds();
+}
+function loadSounds(){
+  if (!actx) return;
+  ANIMALS.forEach(async c => {
+    try {
+      const r = await fetch(SFX_BASE + (c.sfx || c.id) + '.m4a'); if (!r.ok) return;
+      const ab = await r.arrayBuffer();
+      bufs[c.id] = await new Promise((ok, no) => actx.decodeAudioData(ab, ok, no));
+    } catch(e){}
+  });
+}
+function stopSounds(){
+  try { if (curSrc) curSrc.stop(); } catch(e){} curSrc = null;
+  try { if (voiceEl) voiceEl.pause(); } catch(e){}
+  try { speechSynthesis.cancel(); } catch(e){}
+}
+function playSfx(id){
+  return new Promise(res => {
+    const b = bufs[id]; if (!b || !actx) return res(false);
+    try {
+      if (actx.state !== 'running') actx.resume();
+      const s = actx.createBufferSource(), g = actx.createGain(); g.gain.value = .95;
+      s.buffer = b; s.connect(g).connect(actx.destination); curSrc = s;
+      s.onended = () => res(true); s.start();
+      setTimeout(() => res(true), b.duration * 1000 + 400);
+    } catch(e){ res(false); }
+  });
 }
 let voice = null;
 function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v => /Samantha|Ava|Karen|Moira/.test(v.name) && v.lang.startsWith('en')) || vs.find(v => v.lang === 'en-US') || null; }
@@ -303,15 +341,13 @@ function speak(text, opts={}){
     } catch(e){ res(); }
   });
 }
-let curAudio = null;
-function playClip(key){
+function playWord(key){
   return new Promise(res => {
-    if (!key) return res(false);
+    if (!key || !voiceEl) return res(false);
     try {
-      if (curAudio){ curAudio.pause(); }
-      const au = new Audio(AUDIO_BASE + key + '.m4a'); curAudio = au;
-      au.onended = () => res(true); au.onerror = () => res(false);
-      au.play().catch(() => res(false)); setTimeout(() => res(true), 2400);
+      voiceEl.pause(); voiceEl.src = AUDIO_BASE + key + '.m4a'; voiceEl.playbackRate = .85;
+      voiceEl.onended = () => res(true); voiceEl.onerror = () => res(false);
+      voiceEl.play().catch(() => res(false)); setTimeout(() => res(true), 2600);
     } catch(e){ res(false); }
   });
 }
@@ -324,11 +360,16 @@ function pop(){
 let saySeq = 0;
 async function sayAnimal(a){
   const my = ++saySeq;
-  const ok = await playClip(a.cfg.clip);
-  if (!ok && my === saySeq) await speak(a.cfg.word);
+  stopSounds();
+  // 1) the real animal: tap -> MOO, instantly
+  const real = await playSfx(a.cfg.id);
   if (my !== saySeq) return;
-  await new Promise(r => setTimeout(r, 180));
-  if (my === saySeq) speak(a.cfg.sound, { pitch:1.25, rate:.9 });
+  if (!real){ await speak(a.cfg.sound, { pitch:1.25, rate:.9 }); if (my !== saySeq) return; }
+  await new Promise(r => setTimeout(r, 220));
+  if (my !== saySeq) return;
+  // 2) then the word: Jessica's clip if we have one, the iPad voice otherwise
+  const ok = await playWord(a.cfg.clip);
+  if (!ok && my === saySeq) await speak(a.cfg.word);
 }
 
 /* ---------- sparkles ---------- */
@@ -359,10 +400,10 @@ function meet(a, fromCard=false){
   // word bubble
   bw.textContent = a.cfg.word; bs.textContent = a.cfg.sound; bubbleFor = a;
   bubble.classList.remove('on'); void bubble.offsetWidth; bubble.classList.add('on');
-  clearTimeout(bubbleT); bubbleT = setTimeout(() => { bubble.classList.remove('on'); bubbleFor = null; }, 2800);
+  clearTimeout(bubbleT); bubbleT = setTimeout(() => { bubble.classList.remove('on'); bubbleFor = null; }, 3800);
   // card lights up
   tray.querySelectorAll('.card').forEach(c => c.classList.toggle('on', c.dataset.id === a.cfg.id));
-  setTimeout(() => tray.querySelectorAll('.card.on').forEach(c => c.classList.remove('on')), 2600);
+  setTimeout(() => tray.querySelectorAll('.card.on').forEach(c => c.classList.remove('on')), 3400);
   // camera leans in a little when he picked a card
   if (fromCard){ lookTarget.set(p.x*.45, .9, p.z*.4 + .4); clearTimeout(focusT); focusT = setTimeout(() => lookTarget.set(0, .9, .4), 3200); }
   sayAnimal(a);
@@ -500,7 +541,7 @@ const home = document.getElementById('home'); let holdT = null;
 home.addEventListener('pointerdown', () => { home.classList.add('hold'); holdT = setTimeout(() => { location.href = '../../play.html'; }, 1000); });
 ['pointerup','pointerleave','pointercancel'].forEach(ev => home.addEventListener(ev, () => { home.classList.remove('hold'); clearTimeout(holdT); }));
 
-window.__farm = { animals, meet, camera, scene };
+window.__farm = { bufs,  animals, meet, camera, scene };
 </script>
 </body>
 </html>
